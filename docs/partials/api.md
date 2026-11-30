@@ -113,7 +113,7 @@ The `roundedBorder` layout adds a thin border with rounded corners around the ba
 
 #### Display image slot for background
 
-The `displayImage` slot is configured to work with the HTML [picture](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture) element.
+The `displayImage` slot works with the HTML [`<picture>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture) element.
 
 ```html
 <picture slot="displayImage">
@@ -130,7 +130,7 @@ Use it to show a differently cropped image at each breakpoint. The `<img>` eleme
 
 ## Common usage patterns and functional examples
 
-#### Billboard / slim / alignRight / appearance
+#### Right-aligned `billboard` with `slim` and `appearance`
 
 Add `slim`, `alignRight`, and `appearance="inverse"` to a `billboard` banner to reduce its side padding, align the content to the right, and show the text in light colors over a dark image.
 
@@ -147,7 +147,7 @@ Add `slim`, `alignRight`, and `appearance="inverse"` to a `billboard` banner to 
 
 </auro-accordion>
 
-#### Billboard / slim / alignLeft / appearance
+#### Left-aligned `billboard` with `slim` and `appearance`
 
 Use `alignLeft` to align the content to the left, with `slim` to reduce the side padding and `appearance="inverse"` to show the text in light colors.
 
