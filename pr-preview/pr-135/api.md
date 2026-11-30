@@ -85,7 +85,7 @@ The `billboard` layout shows centered content over the `displayImage` slot's ima
       src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/bltc1fa673bb196d177/6633f3de693c294c708b20de/oneworld-travel-bright-Horizontal-300.png"
       alt="oneworld"/>
 <p slot="description">
-      We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the Ts&Cs of any car.
+      We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the terms and conditions of any car.
 </p>
 <auro-hyperlink
       type="cta"
@@ -117,7 +117,7 @@ The `billboard` layout shows centered content over the `displayImage` slot's ima
     src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/bltc1fa673bb196d177/6633f3de693c294c708b20de/oneworld-travel-bright-Horizontal-300.png"
     alt="oneworld"/&gt;
   &lt;p slot="description"&gt;
-    We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the Ts&amp;Cs of any car.
+    We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the terms and conditions of any car.
   &lt;/p&gt;
   &lt;auro-hyperlink
     type="cta"
@@ -365,7 +365,7 @@ The `roundedBorder` layout adds a thin border with rounded corners around the ba
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/rounded-border.html) -->
 <!-- The below content is automatically added from ../apiExamples/rounded-border.html -->
 <auro-banner roundedBorder alignLeft>
-<img src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/blt4f70efe198086558/6633f3defda0c7c6c769b86b/visa_signature.svg" alt="" slot="contentImage" />
+<img src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/blt4f70efe198086558/6633f3defda0c7c6c769b86b/visa_signature.svg" alt="Visa Signature" slot="contentImage" />
 <span slot="prefix">Prefix: Limited time</span>
 <span slot="title">Title: Irure dolor.</span>
 <p slot="description">
@@ -391,7 +391,7 @@ The `roundedBorder` layout adds a thin border with rounded corners around the ba
 <!-- The below code snippet is automatically added from ../apiExamples/rounded-border.html -->
 
 <pre class="language-html"><code class="language-html">&lt;auro-banner roundedBorder alignLeft&gt;
-  &lt;img src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/blt4f70efe198086558/6633f3defda0c7c6c769b86b/visa_signature.svg" alt="" slot="contentImage" /&gt;
+  &lt;img src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/blt4f70efe198086558/6633f3defda0c7c6c769b86b/visa_signature.svg" alt="Visa Signature" slot="contentImage" /&gt;
   &lt;span slot="prefix"&gt;Prefix: Limited time&lt;/span&gt;
   &lt;span slot="title"&gt;Title: Irure dolor.&lt;/span&gt;
   &lt;p slot="description"&gt;
