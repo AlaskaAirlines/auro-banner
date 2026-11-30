@@ -18,16 +18,43 @@ import tokensCss from "./styles/tokens.scss";
 
 // See https://git.io/JJ6SJ for "How to document your components using JSDoc"
 /**
- * The `auro-banner` element provides users a flexible way to convey a summary of information. The primary elements of a banner include an image, and details.
+ * Highlights a short message with an image and a call to action, to draw attention or point people to more information.
+ *
+ * **Key capabilities**:
+ * - **Billboard layout**: Set `billboard` to show centered content over a large image.
+ * - **Hero layout**: Set `hero` to show the text beside a large image, with short text above the title.
+ * - **Icon layout**: Set `iconic` to show an icon in a circle below the text and image.
+ * - **Marquee layout**: Set `marquee` to show the text beside a large image, with a smaller title.
+ * - **Solid background**: Set `solid` with `marquee` to fill the banner with a dark color.
+ * - **Bordered layout**: Set `roundedBorder` to show the content in a box with a thin, rounded border.
+ * - **Dark backgrounds**: Set `appearance="inverse"` to show the text in light colors.
+ *
+ * @summary A banner that highlights a short message with an image, title, and call to action, in several layouts.
  * @customElement auro-banner
- * 
- * @slot action - call to action
- * @slot contentImage - image placement
- * @slot description - main body of content
- * @slot disclaimer - disclaimer copy
- * @slot displayImage - placement for `<picture />` or `<img>` elements
- * @slot prefix - placement for smaller text above title
- * @slot title - placement for header
+ *
+ * @example
+ * <auro-banner billboard>
+ *   <img slot="displayImage" src="banner.jpg" alt="">
+ *   <span slot="title">Save on your next trip</span>
+ *   <p slot="description">Book by Friday to get the lowest fares.</p>
+ *   <auro-hyperlink type="cta" href="/deals" slot="action">See deals</auro-hyperlink>
+ * </auro-banner>
+ *
+ * @slot action - A call to action, such as an `auro-hyperlink` with `type="cta"`.
+ * @slot contentImage - A smaller image, such as a logo, shown above the description. In a `roundedBorder` banner, it sits beside the text on larger screens.
+ * @slot description - The main text of the banner.
+ * @slot disclaimer - Fine print, shown in small text below the call to action.
+ * @slot displayImage - A large `<picture>` or `<img>` element, shown behind or beside the text depending on the layout. A `roundedBorder` banner doesn't show it.
+ * @slot icon - An icon shown in a circle below the banner. {@relevantWhen iconic}
+ * @slot prefix - Short text shown above the title. Only `hero` and `roundedBorder` banners show it. {@relevantWhen hero || roundedBorder}
+ * @slot title - The banner's title, shown as a heading. An `iconic` banner doesn't wrap it in a heading, so add your own.
+ *
+ * @cssprop {Color} --ds-auro-banner-text-color - Color of the banner's text. `appearance="inverse"` and `solid` change it to a light color.
+ * @cssprop {Color} --ds-auro-banner-title-text-color - Color of the title and the `prefix` text. `appearance="inverse"` and `solid` change it to a light color. An `iconic` banner doesn't use it.
+ * @cssprop {Color} --ds-auro-banner-disclaimer-text-color - Color of the `disclaimer` slot text. `appearance="inverse"` doesn't currently change it.
+ * @cssprop {Color} --ds-auro-banner-icon-container-color - Background color of the circle behind the icon. The `iconbg` attribute overrides it. {@relevantWhen iconic}
+ * @cssprop {Color} --ds-auro-banner-wrapper-container-color - Background color of a `marquee` banner with `solid` set. {@relevantWhen solid}
+ * @cssprop {Color} --ds-auro-banner-wrapper-border-color - Color of the border around a `roundedBorder` banner. {@relevantWhen roundedBorder}
  */
 export class AuroBanner extends LitElement {
   constructor() {
@@ -36,6 +63,11 @@ export class AuroBanner extends LitElement {
     this._initializeDefaults();
   }
 
+  /**
+   * Sets the starting values for the component's properties and internal helpers.
+   * @returns {void}
+   * @private
+   */
   _initializeDefaults() {
     this.appearance = "default";
     this.hero = false;
@@ -61,11 +93,11 @@ export class AuroBanner extends LitElement {
   }
 
   /**
-   * This will register this element with the browser.
-   * @param {string} [name="auro-banner"] - The name of the element that you want to register.
+   * Registers the element with the browser under a custom tag name.
+   * @param {string} [name="auro-banner"] - The tag name to register the element under.
    *
    * @example
-   * AuroBanner.register("custom-banner") // this will register this element to <custom-banner/>
+   * AuroBanner.register("custom-banner") // Registers the element as <custom-banner>
    *
    */
   static register(name = "auro-banner") {
@@ -92,7 +124,7 @@ export class AuroBanner extends LitElement {
       ...LitElement.properties,
 
       /**
-       * Use to align text to the left side of the banner
+       * Aligns the banner's content, such as the title, text, and call to action, to the left.
        */
       alignLeft: {
         type: Boolean,
@@ -100,7 +132,7 @@ export class AuroBanner extends LitElement {
       },
 
       /**
-       * Use to align text to the right side of the banner
+       * Aligns the banner's content, such as the title, text, and call to action, to the right.
        */
       alignRight: {
         type: Boolean,
@@ -109,7 +141,7 @@ export class AuroBanner extends LitElement {
 
 
       /**
-       * Defines whether the component will be on lighter or darker backgrounds
+       * Sets the text colors for the background behind the banner. Use `default` on light backgrounds and `inverse` on dark backgrounds, such as a dark image, to show the title and body text in light colors.
        * @type {'default' | 'inverse'}
        * @default 'default'
        */
@@ -120,7 +152,7 @@ export class AuroBanner extends LitElement {
 
 
       /**
-       * Use to enable billboard style configuration
+       * Shows centered content over the `displayImage` slot's image. This is the most common banner layout.
        */
       billboard: {
         type: Boolean,
@@ -128,7 +160,7 @@ export class AuroBanner extends LitElement {
       },
 
       /**
-       * Use to enable hero style configuration
+       * Shows the text on the left and the display image on the right, or the image above the text on small screens. Also shows the `prefix` slot above the title.
        */
       hero: {
         type: Boolean,
@@ -136,14 +168,15 @@ export class AuroBanner extends LitElement {
       },
 
       /**
-       * Use in conjunction with the iconic variant to specify the background color of the icon
+       * Sets the background color of the circle behind the icon, for example `var(--ds-basic-color-surface-neutral-medium)`. Applies only when `iconic` is set. Uses `--ds-auro-banner-icon-container-color` when not set.
+       * @relevantWhen iconic
        */
       iconbg: {
         type: String,
       },
 
       /**
-       * Used similarly to the `hero` variant, but adds an icon slot and removes the display image on mobile
+       * Shows the text on the left and the display image on the right, like `hero`, with the `icon` slot's content in a circle centered below the banner. Hides the display image on small screens and doesn't show the `prefix` slot. The `title` slot isn't wrapped in a heading, so put your own heading in it.
        */
       iconic: {
         type: Boolean,
@@ -151,7 +184,7 @@ export class AuroBanner extends LitElement {
       },
 
       /**
-       * Use to enable marquee style configuration
+       * Shows the text on the left and the display image on the right, like `hero`, with a smaller title and no `prefix` slot. Add `solid` for a dark background.
        */
       marquee: {
         type: Boolean,
@@ -159,7 +192,9 @@ export class AuroBanner extends LitElement {
       },
 
       /**
-       * DEPRECATED - use `appearance="inverse"` instead.
+       * Deprecated: Use `appearance="inverse"` instead.
+       * Shows the title and body text in light colors for dark backgrounds.
+       * @deprecated Use `appearance="inverse"` instead.
        */
       onDark: {
         type: Boolean,
@@ -167,7 +202,7 @@ export class AuroBanner extends LitElement {
       },
 
       /**
-       * Use to enable rounded border style configuration
+       * Shows the content in a box with a thin, rounded border, with the `contentImage` slot's image beside the text on larger screens. Doesn't show the `displayImage` slot.
        */
       roundedBorder: {
         type: Boolean,
@@ -175,7 +210,7 @@ export class AuroBanner extends LitElement {
       },
 
       /**
-       * Use to enable slimmer padding to the default banner
+       * Reduces the padding on the left and right of the text in a `billboard` banner on larger screens, so the text can run wider. In other layouts, it changes the padding around the text instead.
        */
       slim: {
         type: Boolean,
@@ -183,7 +218,8 @@ export class AuroBanner extends LitElement {
       },
 
       /**
-       * Use to enable a solid background color as opposed to a transparent background
+       * Fills the banner's background with a dark color and shows the text in light colors. Applies only when `marquee` is set.
+       * @relevantWhen marquee
        */
       solid: {
         type: Boolean,
