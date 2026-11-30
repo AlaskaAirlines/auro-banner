@@ -51,7 +51,7 @@ import tokensCss from "./styles/tokens.scss";
  *
  * @cssprop {Color} --ds-auro-banner-text-color - Color of the banner's text. `appearance="inverse"` and `solid` change it to a light color.
  * @cssprop {Color} --ds-auro-banner-title-text-color - Color of the title and the `prefix` text. `appearance="inverse"` and `solid` change it to a light color. An `iconic` banner doesn't use it.
- * @cssprop {Color} --ds-auro-banner-disclaimer-text-color - Color of the `disclaimer` slot text. `appearance="inverse"` doesn't currently change it.
+ * @cssprop {Color} --ds-auro-banner-disclaimer-text-color - Color of the `disclaimer` slot text. `appearance="inverse"` and `solid` change it to a light, muted color.
  * @cssprop {Color} --ds-auro-banner-icon-container-color - Background color of the circle behind the icon. The `iconbg` attribute overrides it. {@relevantWhen iconic}
  * @cssprop {Color} --ds-auro-banner-wrapper-container-color - Background color of a `marquee` banner with `solid` set. {@relevantWhen solid}
  * @cssprop {Color} --ds-auro-banner-wrapper-border-color - Color of the border around a `roundedBorder` banner. {@relevantWhen roundedBorder}
