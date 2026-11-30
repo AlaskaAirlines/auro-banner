@@ -93,7 +93,7 @@ If your project can't process JS assets, use the pre-processed assets. Legacy br
     src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/bltc1fa673bb196d177/6633f3de693c294c708b20de/oneworld-travel-bright-Horizontal-300.png"
     alt="oneworld"/&gt;
   &lt;p slot="description"&gt;
-    We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the Ts&amp;Cs of any car.
+    We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the terms and conditions of any car.
   &lt;/p&gt;
   &lt;auro-hyperlink
     type="cta"
@@ -144,7 +144,7 @@ This creates a `<custom-banner>` element that works exactly like `<auro-banner>`
       src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/bltc1fa673bb196d177/6633f3de693c294c708b20de/oneworld-travel-bright-Horizontal-300.png"
       alt="oneworld"/>
 <p slot="description">
-      We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the Ts&Cs of any car.
+      We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the terms and conditions of any car.
 </p>
 <auro-hyperlink
       type="cta"
@@ -176,7 +176,7 @@ This creates a `<custom-banner>` element that works exactly like `<auro-banner>`
     src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/bltc1fa673bb196d177/6633f3de693c294c708b20de/oneworld-travel-bright-Horizontal-300.png"
     alt="oneworld"/&gt;
   &lt;p slot="description"&gt;
-    We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the Ts&amp;Cs of any car.
+    We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the terms and conditions of any car.
   &lt;/p&gt;
   &lt;auro-hyperlink
     type="cta"
