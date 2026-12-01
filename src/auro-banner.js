@@ -129,6 +129,7 @@ export class AuroBanner extends LitElement {
       alignLeft: {
         type: Boolean,
         reflect: true,
+        attribute: "alignleft",
       },
 
       /**
@@ -137,6 +138,7 @@ export class AuroBanner extends LitElement {
       alignRight: {
         type: Boolean,
         reflect: true,
+        attribute: "alignright",
       },
 
 
@@ -199,6 +201,7 @@ export class AuroBanner extends LitElement {
       onDark: {
         type: Boolean,
         reflect: true,
+        attribute: "ondark",
       },
 
       /**
@@ -207,6 +210,7 @@ export class AuroBanner extends LitElement {
       roundedBorder: {
         type: Boolean,
         reflect: true,
+        attribute: "roundedborder",
       },
 
       /**
