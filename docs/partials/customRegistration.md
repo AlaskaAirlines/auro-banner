@@ -6,4 +6,4 @@ import { AuroBanner } from '@aurodesignsystem/auro-banner/class';
 AuroBanner.register('custom-banner');
 ```
 
-This will create a new custom element `<custom-banner>` that behaves exactly like `<auro-banner>`, allowing both sets of components to coexist on the same page without interfering with each other.
+This creates a `<custom-banner>` element that works exactly like `<auro-banner>`, so both can be used on the same page without affecting each other.

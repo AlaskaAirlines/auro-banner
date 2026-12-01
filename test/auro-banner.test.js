@@ -69,4 +69,47 @@ describe("auro-banner", () => {
 
     await expect(header).to.not.be.null;
   });
+
+  describe("disclaimer color on dark backgrounds", () => {
+    const disclaimerColor = (el) =>
+      getComputedStyle(el.shadowRoot.querySelector('slot[name="disclaimer"]'))
+        .color;
+
+    // --ds-basic-color-texticon-muted (#676767)
+    const muted = "rgb(103, 103, 103)";
+    // --ds-basic-color-texticon-inverse-muted (#ccd2db)
+    const inverseMuted = "rgb(204, 210, 219)";
+
+    it("uses the muted color by default", async () => {
+      const el = await fixture(html`
+        <auro-banner billboard><span slot="disclaimer">Terms apply</span></auro-banner>
+      `);
+
+      expect(disclaimerColor(el)).to.equal(muted);
+    });
+
+    it('uses the inverse muted color with appearance="inverse"', async () => {
+      const el = await fixture(html`
+        <auro-banner billboard appearance="inverse"><span slot="disclaimer">Terms apply</span></auro-banner>
+      `);
+
+      expect(disclaimerColor(el)).to.equal(inverseMuted);
+    });
+
+    it("uses the inverse muted color with onDark", async () => {
+      const el = await fixture(html`
+        <auro-banner billboard onDark><span slot="disclaimer">Terms apply</span></auro-banner>
+      `);
+
+      expect(disclaimerColor(el)).to.equal(inverseMuted);
+    });
+
+    it("uses the inverse muted color with marquee solid", async () => {
+      const el = await fixture(html`
+        <auro-banner marquee solid><span slot="disclaimer">Terms apply</span></auro-banner>
+      `);
+
+      expect(disclaimerColor(el)).to.equal(inverseMuted);
+    });
+  });
 });
