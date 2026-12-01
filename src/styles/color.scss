@@ -28,6 +28,7 @@
 
 %auro-banner--ondark {
   --ds-auro-banner-text-color: var(--ds-basic-color-texticon-inverse, #{v.$ds-basic-color-texticon-inverse});
+  --ds-auro-banner-disclaimer-text-color: var(--ds-basic-color-texticon-inverse-muted, #{v.$ds-basic-color-texticon-inverse-muted});
 
   .title {
     --ds-auro-banner-title-text-color: var(--ds-basic-color-texticon-inverse, #{v.$ds-basic-color-texticon-inverse});

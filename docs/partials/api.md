@@ -1,11 +1,11 @@
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/api.md) -->
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Property & Attribute Examples
+## Property and attribute examples
 
 ### Billboard
 
-The `billboard` property features a single configuration using the `displayImage`, `contentImage`, `description`, `action` and `disclaimer` slots for structured content placement. This is the most common use case for the `<auro-banner>` component.
+The `billboard` layout shows centered content over the `displayImage` slot's image, with optional `contentImage`, `title`, `description`, `action`, and `disclaimer` slots. It's the most common banner layout.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/basic.html) -->
@@ -22,7 +22,7 @@ The `billboard` property features a single configuration using the `displayImage
 
 ### Hero
 
-The following example illustrates  the `hero` template style. This example also illustrates the use of the `prefix` slot.
+The `hero` layout shows the text on the left and the display image on the right, or the image above the text on small screens. It also shows the `prefix` slot above the title.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/hero.html) -->
@@ -39,9 +39,9 @@ The following example illustrates  the `hero` template style. This example also 
 
 ### Iconic
 
-The `iconic` template style hides the `displayImage` on small screen sizes and only shows the icon. 
+The `iconic` layout shows an icon in a circle below the banner and hides the `displayImage` slot's image on small screens.
 
-Use the `iconbg` attribute to add a background color to the icon container.
+Use the `iconbg` attribute to change the circle's background color.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/iconic.html) -->
@@ -58,7 +58,7 @@ Use the `iconbg` attribute to add a background color to the icon container.
 
 ### Marquee
 
-The following example illustrates  the `marquee` template style. It also supports the `slim` and `appearance="inverse"` attributes.
+The `marquee` layout shows the text on the left and the display image on the right, like `hero`, with a smaller title. It also works with `slim` and `appearance="inverse"`.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/marquee.html) -->
@@ -73,11 +73,11 @@ The following example illustrates  the `marquee` template style. It also support
 
 </auro-accordion>
 
-### Solid Marquee
+### Solid marquee
 
-The following example illustrates a `<auro-banner>` custom element with the `marquee solid` template style. With this configuration, `appearance="inverse"` is implied.
+This `marquee` banner also sets `solid`, which shows its text in light colors, just as `appearance="inverse"` does.
 
-For content not wrapped in a designated slot, it is required to set the `appearance="inverse"` attribute manually. This is **not** controlled by the `<auro-banner>` element.
+The banner doesn't change the appearance of other components you put in its slots, so set `appearance="inverse"` on each one, such as the `auro-hyperlink` and `auro-alaska` in this example.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/marquee-solid.html) -->
@@ -92,9 +92,9 @@ For content not wrapped in a designated slot, it is required to set the `appeara
 
 </auro-accordion>
 
-### Rounded Border
+### Rounded border
 
-The `roundedBorder` variant style adds a border with rounded corners around the banner content. With this configuration, no `displayImage` is used. Instead only the `contentImage` is used and the rest of the content is displayed in a row.
+The `roundedBorder` layout adds a thin border with rounded corners around the banner. It doesn't show the `displayImage` slot; instead, the `contentImage` slot's image sits beside the text on larger screens.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/rounded-border.html) -->
@@ -109,11 +109,11 @@ The `roundedBorder` variant style adds a border with rounded corners around the 
 
 </auro-accordion>
 
-## Slot Examples
+## Slot examples
 
-#### Display Image Slot for Background
+#### Display image slot for background
 
-The `displayImage` slot is configured to work with the HTML [picture](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture) element.
+The `displayImage` slot works with the HTML [`<picture>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture) element.
 
 ```html
 <picture slot="displayImage">
@@ -124,15 +124,15 @@ The `displayImage` slot is configured to work with the HTML [picture](https://de
 </picture>
 ```
 
-This allows the editor the utmost in image flexibility for cropped images placed at different breakpoints. A slotted `<img>` element is the default image shown when less than the first defined breakpoint.
+Use it to show a differently cropped image at each breakpoint. The `<img>` element shows when the screen is narrower than the smallest `media` breakpoint.
 
-By default `<img>` elements are `inline` elements and will add a few pixels of space below the image. To counter this, either set `display: block` on the `<img>` element, or add this [WCSS pre-defined selector](https://alaskaairlines.github.io/WebCoreStyleSheets/#core-css-#{$sym}#{$prefix}picture#{$scope}) to your project.<br><br>
+`<img>` elements are inline by default, which adds a few pixels of space below the image. To remove it, set `display: block` on the `<img>` element, or add the [WCSS `picture` selector](https://alaskaairlines.github.io/WebCoreStyleSheets/#core-css-#{manageScope.$sym}#{manageScope.$prefix}picture#{manageScope.$scope}), which sets `display: block` on images inside `<picture>` elements, to your project.<br><br>
 
-## Common Usage Patterns & Functional Examples
+## Common usage patterns and functional examples
 
-#### Billboard / slim / alignRight / appearance
+#### Right-aligned `billboard` with `slim` and `appearance`
 
-The following example illustrates a series of additional API options available to the `<auro-banner>` element. In this example, this shows how a user can augment the `billboard` theme of the `<auro-banner>`.
+Add `slim`, `alignRight`, and `appearance="inverse"` to a `billboard` banner to reduce its side padding, align the content to the right, and show the text in light colors over a dark image.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/billboard-series.html) -->
@@ -147,9 +147,9 @@ The following example illustrates a series of additional API options available t
 
 </auro-accordion>
 
-#### Billboard / slim / alignLeft / appearance
+#### Left-aligned `billboard` with `slim` and `appearance`
 
-The following example illustrates an option to left align the text `alignLeft` along with `slim` to reduce the padding and `appearance="inverse"` to change the text to white.
+Use `alignLeft` to align the content to the left, with `slim` to reduce the side padding and `appearance="inverse"` to show the text in light colors.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/billboard-series-left.html) -->
@@ -164,9 +164,9 @@ The following example illustrates an option to left align the text `alignLeft` a
 
 </auro-accordion>
 
-## Restyle Component with CSS Variables
+## Restyle with CSS custom properties
 
-The component may be restyled by changing the values of the following token(s).
+Restyle the component by changing the values of these tokens.
 
 <!-- Remove section if component does not have any component specific tokens -->
 

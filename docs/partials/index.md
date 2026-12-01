@@ -9,18 +9,18 @@
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/partials/description.md) -->
 <!-- AURO-GENERATED-CONTENT:END -->
  
-## Use Cases
+## Use cases
  
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/partials/useCases.md) -->
 <!-- AURO-GENERATED-CONTENT:END -->
  
-## Example(s)
+## Examples
 
 ### Basic
 
-The default `<auro-banner>` element features configuration options when using using the `displayImage`, `contentImage`, `prefix`, `title`, `description`, `action` and `disclaimer` slots for structured content placement.
+The basic example uses the `billboard` layout, with content in the `displayImage`, `contentImage`, `description`, and `action` slots.
 
-The `<auro-banner>` component must be used in conjunction with one of the following attributes: `billboard`, `hero`, `iconic`, `marquee`, or `roundedBorder`. The `billboard` attribute is the most common use case.
+Set one of these layout attributes: `billboard`, `hero`, `iconic`, `marquee`, or `roundedBorder`. Without one, the banner has no layout styles. `billboard` is the most common.
 
 **Note**: See the [auro-banner API page](https://auro.alaskaair.com/components/auro/banner/api) for more information on how to use this component's slots and attributes.
  
