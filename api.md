@@ -14,22 +14,30 @@ Highlights a short message with an image and a call to action, to draw attention
 - **Bordered layout**: Set `roundedBorder` to show the content in a box with a thin, rounded border.
 - **Dark backgrounds**: Set `appearance="inverse"` to show the text in light colors.
 
+**Example:**
+<pre class="language-html"><code class="language-html">&lt;auro-banner billboard&gt;
+  &lt;img slot="displayImage" src="banner.jpg" alt=""&gt;
+  &lt;span slot="title"&gt;Save on your next trip&lt;/span&gt;
+  &lt;p slot="description"&gt;Book by Friday to get the lowest fares.&lt;/p&gt;
+  &lt;auro-hyperlink type="cta" href="/deals" slot="action"&gt;See deals&lt;/auro-hyperlink&gt;
+&lt;/auro-banner&gt;</code></pre>
+
 ### Properties and attributes
 
-| Properties    | Attributes    | Modifiers | Type                   | Default   | Relevant when | Description                                                                                                                                                                                                                                                                                                |
-| ------------- | ------------- | --------- | ---------------------- | --------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| alignLeft     | alignleft     |           | boolean                |           |               | Aligns the banner's content, such as the title, text, and call to action, to the left.                                                                                                                                                                                                                     |
-| alignRight    | alignright    |           | boolean                |           |               | Aligns the banner's content, such as the title, text, and call to action, to the right.                                                                                                                                                                                                                    |
-| appearance    | appearance    |           | `default` \| `inverse` | `default` |               | Sets the text colors for the background behind the banner. Use `default` on light backgrounds and `inverse` on dark backgrounds, such as a dark image, to show the title and body text in light colors.                                                                                                    |
-| billboard     | billboard     |           | boolean                |           |               | Shows centered content over the `displayImage` slot's image. This is the most common banner layout.                                                                                                                                                                                                        |
-| hero          | hero          |           | boolean                |           |               | Shows the text on the left and the display image on the right, or the image above the text on small screens. Also shows the `prefix` slot above the title.                                                                                                                                                 |
-| iconbg        | iconbg        |           | string                 |           | `iconic`      | Sets the background color of the circle behind the icon, for example `var(--ds-basic-color-surface-neutral-medium)`. Applies only when `iconic` is set. Uses `--ds-auro-banner-icon-container-color` when not set.                                                                                         |
-| iconic        | iconic        |           | boolean                |           |               | Shows the text on the left and the display image on the right, like `hero`, with the `icon` slot's content in a circle centered below the banner. Hides the display image on small screens and doesn't show the `prefix` slot. The `title` slot isn't wrapped in a heading, so put your own heading in it. |
-| marquee       | marquee       |           | boolean                |           |               | Shows the text on the left and the display image on the right, like `hero`, with a smaller title and no `prefix` slot. Add `solid` for a dark background.                                                                                                                                                  |
-| roundedBorder | roundedborder |           | boolean                |           |               | Shows the content in a box with a thin, rounded border, with the `contentImage` slot's image beside the text on larger screens. Doesn't show the `displayImage` slot.                                                                                                                                      |
-| slim          | slim          |           | boolean                |           |               | Reduces the padding on the left and right of the text in a `billboard` banner on larger screens, so the text can run wider. In other layouts, it changes the padding around the text instead.                                                                                                              |
-| solid         | solid         |           | boolean                |           | `marquee`     | Fills the banner's background with a dark color and shows the text in light colors. Applies only when `marquee` is set.                                                                                                                                                                                    |
-| onDark        | ondark        |           | boolean                |           |               | Deprecated: Use `appearance="inverse"` instead.<br>Shows the title and body text in light colors for dark backgrounds.                                                                                                                                                                                     |
+| Properties    | Attributes    | Modifiers | Type                   | Default   | Category | Relevant when | Description                                                                                                                                                                                                                                                                                                |
+| ------------- | ------------- | --------- | ---------------------- | --------- | -------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| alignLeft     | alignleft     |           | boolean                |           | ui       |               | Aligns the banner's content, such as the title, text, and call to action, to the left.                                                                                                                                                                                                                     |
+| alignRight    | alignright    |           | boolean                |           | ui       |               | Aligns the banner's content, such as the title, text, and call to action, to the right.                                                                                                                                                                                                                    |
+| appearance    | appearance    |           | `default` \| `inverse` | `default` | ui       |               | Sets the text colors for the background behind the banner. Use `default` on light backgrounds and `inverse` on dark backgrounds, such as a dark image, to show the title and body text in light colors.                                                                                                    |
+| billboard     | billboard     |           | boolean                |           | ui       |               | Shows centered content over the `displayImage` slot's image. This is the most common banner layout.                                                                                                                                                                                                        |
+| hero          | hero          |           | boolean                |           | ui       |               | Shows the text on the left and the display image on the right, or the image above the text on small screens. Also shows the `prefix` slot above the title.                                                                                                                                                 |
+| iconbg        | iconbg        |           | string                 |           | ui       | `iconic`      | Sets the background color of the circle behind the icon, for example `var(--ds-basic-color-surface-neutral-medium)`. Applies only when `iconic` is set. Uses `--ds-auro-banner-icon-container-color` when not set.                                                                                         |
+| iconic        | iconic        |           | boolean                |           | ui       |               | Shows the text on the left and the display image on the right, like `hero`, with the `icon` slot's content in a circle centered below the banner. Hides the display image on small screens and doesn't show the `prefix` slot. The `title` slot isn't wrapped in a heading, so put your own heading in it. |
+| marquee       | marquee       |           | boolean                |           | ui       |               | Shows the text on the left and the display image on the right, like `hero`, with a smaller title and no `prefix` slot. Add `solid` for a dark background.                                                                                                                                                  |
+| roundedBorder | roundedborder |           | boolean                |           | ui       |               | Shows the content in a box with a thin, rounded border, with the `contentImage` slot's image beside the text on larger screens. Doesn't show the `displayImage` slot.                                                                                                                                      |
+| slim          | slim          |           | boolean                |           | ui       |               | Reduces the padding on the left and right of the text in a `billboard` banner on larger screens, so the text can run wider. In other layouts, it changes the padding around the text instead.                                                                                                              |
+| solid         | solid         |           | boolean                |           | ui       | `marquee`     | Fills the banner's background with a dark color and shows the text in light colors. Applies only when `marquee` is set.                                                                                                                                                                                    |
+| onDark        | ondark        |           | boolean                |           | ui       |               | Deprecated: Use `appearance="inverse"` instead.<br>Shows the title and body text in light colors for dark backgrounds.                                                                                                                                                                                     |
 
 ### Methods
 
@@ -39,16 +47,16 @@ Highlights a short message with an image and a call to action, to draw attention
 
 ### Slots
 
-| Name         | Relevant when | Description                                                                                                                                |
-| ------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| action       |               | A call to action, such as an `auro-hyperlink` with `type="cta"`.                                                                           |
-| contentImage |               | A smaller image, such as a logo, shown above the description. In a `roundedBorder` banner, it sits beside the text on larger screens.      |
-| description  |               | The main text of the banner.                                                                                                               |
-| disclaimer   |               | Fine print, shown in small text below the call to action.                                                                                  |
-| displayImage |               | A large `<picture>` or `<img>` element, shown behind or beside the text depending on the layout. A `roundedBorder` banner doesn't show it. |
-| icon         | `iconic`      | An icon shown in a circle below the banner.                                                                                                |
-| prefix       |               | Short text shown above the title. Only `hero` and `roundedBorder` banners show it.                                                         |
-| title        |               | The banner's title, shown as a heading. An `iconic` banner doesn't wrap it in a heading, so add your own.                                  |
+| Name         | Category | Relevant when | Description                                                                                                                                |
+| ------------ | -------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| action       | ui       |               | A call to action, such as an `auro-hyperlink` with `type="cta"`.                                                                           |
+| contentImage | ui       |               | A smaller image, such as a logo, shown above the description. In a `roundedBorder` banner, it sits beside the text on larger screens.      |
+| description  | ui       |               | The main text of the banner.                                                                                                               |
+| disclaimer   | ui       |               | Fine print, shown in small text below the call to action.                                                                                  |
+| displayImage | ui       |               | A large `<picture>` or `<img>` element, shown behind or beside the text depending on the layout. A `roundedBorder` banner doesn't show it. |
+| icon         | ui       | `iconic`      | An icon shown in a circle below the banner.                                                                                                |
+| prefix       | ui       |               | Short text shown above the title. Only `hero` and `roundedBorder` banners show it.                                                         |
+| title        | ui       |               | The banner's title, shown as a heading. An `iconic` banner doesn't wrap it in a heading, so add your own.                                  |
 
 ### CSS custom properties
 
@@ -61,6 +69,8 @@ Highlights a short message with an image and a call to action, to draw attention
 | --ds-auro-banner-wrapper-container-color | `solid`         | Background color of a `marquee` banner with `solid` set.                                                                                                   |
 | --ds-auro-banner-wrapper-border-color    | `roundedBorder` | Color of the border around a `roundedBorder` banner.                                                                                                       |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## Property and attribute examples
 
@@ -81,19 +91,19 @@ The `billboard` layout shows centered content over the `displayImage` slot's ima
 <img src="https://picsum.photos/id/196/225/550" alt="" />
 </picture>
 <img
-      slot="contentImage"
-      src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/bltc1fa673bb196d177/6633f3de693c294c708b20de/oneworld-travel-bright-Horizontal-300.png"
-      alt="oneworld"/>
+    slot="contentImage"
+    src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/bltc1fa673bb196d177/6633f3de693c294c708b20de/oneworld-travel-bright-Horizontal-300.png"
+    alt="oneworld"/>
 <p slot="description">
-      We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the terms and conditions of any car.
+    We’ll explain any additional costs before you book your car rental. More details on what’s included? Just check the terms and conditions of any car.
 </p>
 <auro-hyperlink
-      type="cta"
-      variant="secondary"
-      href="/"
-      slot="action"
-      target="_blank">
-      More info
+    type="cta"
+    variant="secondary"
+    href="/"
+    slot="action"
+    target="_blank">
+    More info
 </auro-hyperlink>
 </auro-banner>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -102,7 +112,6 @@ The `billboard` layout shows centered content over the `displayImage` slot's ima
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/basic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-banner billboard&gt;
   &lt;picture slot="displayImage"&gt;
     &lt;source srcset="https://picsum.photos/id/196/1124/800" media="(min-width: 1024px)"&gt;
@@ -147,14 +156,14 @@ The `hero` layout shows the text on the left and the display image on the right,
 <span slot="prefix">Duis aute irure dolor</span>
 <span slot="title">Duis aute irure dolor.<br>Excepteur sint occaecat.</span>
 <p slot="description">
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 </p>
 <auro-hyperlink
-      type="cta"
-      href="/"
-      slot="action"
-      target="_blank">
-      More info
+    type="cta"
+    href="/"
+    slot="action"
+    target="_blank">
+    More info
 </auro-hyperlink>
 </auro-banner>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -163,7 +172,6 @@ The `hero` layout shows the text on the left and the display image on the right,
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/hero.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/hero.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-banner hero&gt;
   &lt;picture slot="displayImage"&gt;
     &lt;source srcset="https://picsum.photos/id/369/2048/2000" media="(min-width: 1024px)"&gt;
@@ -209,7 +217,7 @@ Use the `iconbg` attribute to change the circle's background color.
 <auro-header level="3" display="300" margin="top" size="none">Add more headings here</auro-header>
 </span>
 <p slot="description">
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam possimus, quod aperiam a aut fuga qui eos reprehenderit facilis vero.
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam possimus, quod aperiam a aut fuga qui eos reprehenderit facilis vero.
 </p>
 </auro-banner>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -218,7 +226,6 @@ Use the `iconbg` attribute to change the circle's background color.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/iconic.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/iconic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-banner iconic iconbg="var(--ds-basic-color-surface-neutral-medium)"&gt;
   &lt;picture slot="displayImage"&gt;
     &lt;source srcset="https://picsum.photos/id/452/2800/2000.jpg" media="(min-width: 1054px)"&gt;
@@ -254,15 +261,15 @@ The `marquee` layout shows the text on the left and the display image on the rig
 </picture>
 <span slot="title">Duis aute irure dolor.<br>Excepteur sint occaecat.</span>
 <p slot="description">
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 </p>
 <auro-hyperlink
-      type="cta"
-      variant="secondary"
-      href="/"
-      slot="action"
-      target="_blank">
-      More info
+    type="cta"
+    variant="secondary"
+    href="/"
+    slot="action"
+    target="_blank">
+    More info
 </auro-hyperlink>
 </auro-banner>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -271,7 +278,6 @@ The `marquee` layout shows the text on the left and the display image on the rig
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/marquee.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/marquee.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-banner marquee&gt;
   &lt;picture slot="displayImage"&gt;
     &lt;source srcset="https://picsum.photos/id/154/2048/2000" media="(min-width: 1024px)"&gt;
@@ -311,18 +317,18 @@ The banner doesn't change the appearance of other components you put in its slot
 </picture>
 <auro-alaska official appearance="inverse" style="width: 192px" slot="contentImage"></auro-alaska>
 <p slot="description">
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 </p>
 <auro-hyperlink
-      type="cta"
-      appearance="inverse"
-      href="/"
-      slot="action"
-      target="_blank">
-      More info
+    type="cta"
+    appearance="inverse"
+    href="/"
+    slot="action"
+    target="_blank">
+    More info
 </auro-hyperlink>
 <p slot="disclaimer">
-      * Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
+    * Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.
 </p>
 </auro-banner>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -331,7 +337,6 @@ The banner doesn't change the appearance of other components you put in its slot
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/marquee-solid.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/marquee-solid.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-banner marquee solid&gt;
   &lt;picture slot="displayImage"&gt;
     &lt;source srcset="https://picsum.photos/id/1015/1048/2000" media="(min-width: 1024px)"&gt;
@@ -369,18 +374,18 @@ The `roundedBorder` layout adds a thin border with rounded corners around the ba
 <span slot="prefix">Prefix: Limited time</span>
 <span slot="title">Title: Irure dolor.</span>
 <p slot="description">
-      Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 </p>
 <div slot="disclaimer">
-      * Disclaimer: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    * Disclaimer: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 </div>
 <auro-hyperlink
-      type="cta"
-      variant="secondary"
-      href="/"
-      slot="action"
-      target="_blank">
-      More info
+    type="cta"
+    variant="secondary"
+    href="/"
+    slot="action"
+    target="_blank">
+    More info
 </auro-hyperlink>
 </auro-banner>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -389,7 +394,6 @@ The `roundedBorder` layout adds a thin border with rounded corners around the ba
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/rounded-border.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/rounded-border.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-banner roundedBorder alignLeft&gt;
   &lt;img src="https://images.contentstack.io/v3/assets/blt2cefe12c88e9dd91/blt4f70efe198086558/6633f3defda0c7c6c769b86b/visa_signature.svg" alt="Visa Signature" slot="contentImage" /&gt;
   &lt;span slot="prefix"&gt;Prefix: Limited time&lt;/span&gt;
@@ -452,13 +456,13 @@ Add `slim`, `alignRight`, and `appearance="inverse"` to a `billboard` banner to 
 <span style="max-width:320px; margin-left:auto; display:block">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span>
 </p>
 <auro-hyperlink
-      type="cta"
-      variant="secondary"
-      appearance="inverse"
-      href="/"
-      slot="action"
-      target="_blank">
-      Learn more
+    type="cta"
+    variant="secondary"
+    appearance="inverse"
+    href="/"
+    slot="action"
+    target="_blank">
+    Learn more
 </auro-hyperlink>
 </auro-banner>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -467,7 +471,6 @@ Add `slim`, `alignRight`, and `appearance="inverse"` to a `billboard` banner to 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/billboard-series.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/billboard-series.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-banner billboard slim alignRight appearance="inverse"&gt;
   &lt;picture slot="displayImage"&gt;
     &lt;source srcset="https://picsum.photos/id/324/1124/800" media="(min-width: 1024px)"&gt;
@@ -515,13 +518,13 @@ Use `alignLeft` to align the content to the left, with `slim` to reduce the side
 <span style="max-width: 360px;display: block;">Enjoy soft drinks, Teavana® tea, and fresh Starbucks® coffee, including lattes and cappuccinos, while you relax. Or try our famous Bloody Mary.</span>
 </p>
 <auro-hyperlink
-      type="cta"
-      variant="secondary"
-      appearance="inverse"
-      href="/"
-      slot="action"
-      target="_blank">
-      More info
+    type="cta"
+    variant="secondary"
+    appearance="inverse"
+    href="/"
+    slot="action"
+    target="_blank">
+    More info
 </auro-hyperlink>
 </auro-banner>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -530,7 +533,6 @@ Use `alignLeft` to align the content to the left, with `slim` to reduce the side
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/billboard-series-left.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/billboard-series-left.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-banner billboard slim alignLeft appearance="inverse"&gt;
   &lt;picture slot="displayImage"&gt;
     &lt;source srcset="https://picsum.photos/id/42/1124/800" media="(min-width: 1024px)"&gt;
@@ -564,7 +566,6 @@ Restyle the component by changing the values of these tokens.
 <!-- Remove section if component does not have any component specific tokens -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
 <!-- The below code snippet is automatically added from ./../src/styles/tokens.scss -->
-
 <pre class="language-scss"><code class="language-scss">@use "@aurodesignsystem/design-tokens/dist/themes/alaska/SCSSVariables--alaska" as v;
 &#10;:host {
   --ds-auro-banner-text-color: var(--ds-basic-color-texticon-default, #{v.$ds-basic-color-texticon-default});
@@ -574,4 +575,5 @@ Restyle the component by changing the values of these tokens.
   --ds-auro-banner-wrapper-container-color: var(--ds-basic-color-surface-inverse, #{v.$ds-basic-color-surface-inverse});
   --ds-auro-banner-wrapper-border-color: var(--ds-basic-color-border-default, #{v.$ds-basic-color-border-default});
 }</code></pre>
+<!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:END -->
